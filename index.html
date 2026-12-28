@@ -60,7 +60,39 @@
 
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 
+  <script src="js/theme-init.js"></script>
   <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Coffee IT Support",
+  "description": "Suporte técnico e consultoria em tecnologia para pessoas e empresas: planos mensais de suporte, manutenção de computadores, redes, infraestrutura, segurança e cloud.",
+  "url": "https://coffee-it-support.vercel.app/",
+  "logo": "https://coffee-it-support.vercel.app/img/logo.png",
+  "telephone": "+55-11-99417-2992",
+  "email": "bruh.chess@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Guarulhos",
+    "addressRegion": "SP",
+    "addressCountry": "BR"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Guarulhos"
+    },
+    {
+      "@type": "Country",
+      "name": "Brasil"
+    }
+  ],
+  "sameAs": [
+    "https://instagram.com/coffeitsup"
+  ]
+}
+  </script>
 </head>
 <body>
 
@@ -129,7 +161,7 @@
   <p>Veja alguns de nossos serviços</p>
   <div class="hero-cta">
     <a href="#produtos" class="btn btn-primary">
-      <svg width="18" height="18" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <svg width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>
       Ver Serviços
     </a>
     <a href="#instagram" class="btn btn-outline">
@@ -218,10 +250,10 @@
           <span class="instagram-label"> no Instagram</span>
           </h2>
 
-          <span class="ig-username">@coffeitsup</span>
+          <span class="ig-username" data-instagram-handle>@coffeitsup</span>
       </div>
       <a
-        href="https://instagram.com/coffeitsup"
+        href="https://instagram.com/coffeitsup" data-instagram-link
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -257,17 +289,17 @@
     </div>
     <div class="footer-col">
       <h4>Contato</h4>
-      <p>WhatsApp: (11) 99417-2992</p>
-      <p>E-mail: bruh.chess@gmail.com</p>
+      <p>WhatsApp: <span data-whatsapp-display>(11) 99417-2992</span></p>
+      <p>E-mail: <span data-email-display>bruh.chess@gmail.com</span></p>
       <a
-        href="https://instagram.com/coffeitsup"
+        href="https://instagram.com/coffeitsup" data-instagram-link
         target="_blank"
         rel="noopener noreferrer"
-      >@coffeitsup</a>
+       data-instagram-handle>@coffeitsup</a>
     </div>
   </div>
   <div class="footer-bottom">
-    &copy; 2026 Coffee IT Support — Todos os direitos reservados.
+    &copy; <span id="currentYear">2026</span> Coffee IT Support — Todos os direitos reservados.
   </div>
 </footer>
 
@@ -278,14 +310,7 @@
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Fale conosco pelo WhatsApp"
->
-    <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-    >
-        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.009-.371-.011-.57-.011-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.89-9.884a9.82 9.82 0 0 1 7.021 2.91 9.83 9.83 0 0 1 2.898 7.025c-.002 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.055 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.056 24l6.305-1.654a11.9 11.9 0 0 0 5.69 1.448h.005c6.558 0 11.893-5.335 11.896-11.893a11.82 11.82 0 0 0-3.488-8.413Z"/>
-    </svg>
+><span data-whatsapp-icon></span>
 </a>
 
 <!-- ===== PRODUCT MODAL ===== -->
@@ -319,10 +344,7 @@
   class="btn btn-primary"
   target="_blank"
   rel="noopener noreferrer"
->
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/>
-  </svg>
+><span data-whatsapp-icon></span>
 
   Solicitar serviço
 </a>
