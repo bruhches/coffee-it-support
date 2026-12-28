@@ -385,7 +385,7 @@ async function fetchInstagram() {
 
     grid.innerHTML = `
       <div class="ig-error">
-        <p>Não foi possível carregar o Instagram no momento.</p>
+        <p>Veja nossas publicações mais recentes direto no Instagram.</p>
 
         <a
           href="https://instagram.com/coffeitsup"
