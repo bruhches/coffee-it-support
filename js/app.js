@@ -365,7 +365,13 @@ async function fetchInstagram() {
     const posts = data.data
       .map((p) => ({
         permalink: safeHttpsUrl(p.permalink, ['instagram.com']),
-        mediaUrl: safeHttpsUrl(p.media_url, ['cdninstagram.com', 'fbcdn.net']),
+        // Reel (VIDEO): media_url é o vídeo, a imagem do card é o thumbnail.
+        // Foto e carrossel usam media_url direto.
+        mediaUrl: safeHttpsUrl(
+          p.media_type === 'VIDEO' ? p.thumbnail_url : p.media_url,
+          ['cdninstagram.com', 'fbcdn.net']
+        ),
+        isVideo: p.media_type === 'VIDEO',
         likes: safeCount(p.like_count),
         comments: safeCount(p.comments_count)
       }))
@@ -381,7 +387,7 @@ async function fetchInstagram() {
         href="${escapeHtml(p.permalink)}"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Abrir publicação da Coffee IT Support no Instagram — ${p.likes} curtidas e ${p.comments} comentários"
+        aria-label="${p.isVideo ? 'Abrir reel' : 'Abrir publicação'} da Coffee IT Support no Instagram — ${p.likes} curtidas e ${p.comments} comentários"
       >
         <img
           src="${escapeHtml(p.mediaUrl)}"
@@ -391,6 +397,12 @@ async function fetchInstagram() {
           loading="lazy"
           decoding="async"
         >
+${p.isVideo ? `
+        <span class="ig-play" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14z"/>
+          </svg>
+        </span>` : ''}
 
         <div class="ig-overlay">
           <span class="ig-stat">

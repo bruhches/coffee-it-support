@@ -3,6 +3,23 @@
  * Configure INSTAGRAM_ACCESS_TOKEN nas Environment Variables do projeto.
  * 
  */
+const MEDIA_TYPES = new Set(['IMAGE', 'VIDEO', 'CAROUSEL_ALBUM']);
+
+// Só repassa URL https dos hosts de mídia do Instagram/Facebook.
+function safeMediaUrl(value) {
+  try {
+    const url = new URL(String(value));
+    if (url.protocol !== 'https:') return null;
+    const host = url.hostname.toLowerCase();
+    const ok = ['cdninstagram.com', 'fbcdn.net'].some(
+      (suffix) => host === suffix || host.endsWith('.' + suffix)
+    );
+    return ok ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
@@ -15,7 +32,7 @@ export default async function handler(req, res) {
   }
 
   const params = new URLSearchParams({
-    fields: 'id,media_url,permalink,like_count,comments_count',
+    fields: 'id,media_type,media_url,thumbnail_url,permalink,like_count,comments_count',
     limit: '6',
     access_token: token
   });
@@ -39,9 +56,17 @@ export default async function handler(req, res) {
       return res.status(502).json({ error: 'Unable to load Instagram feed.' });
     }
 
-    // Só devolve ao navegador os campos necessários. O token nunca é retornado.
-    const data = Array.isArray(body.data) ? body.data.map(({ id, media_url, permalink, like_count, comments_count }) => ({
-      id, media_url, permalink, like_count, comments_count
+    // Só devolve ao navegador os campos necessários, já validados.
+    // Reel (VIDEO) tem media_url de vídeo: o frontend usa thumbnail_url
+    // como imagem do card. O token nunca é retornado.
+    const data = Array.isArray(body.data) ? body.data.map((item) => ({
+      id: item.id,
+      media_type: MEDIA_TYPES.has(item.media_type) ? item.media_type : null,
+      media_url: safeMediaUrl(item.media_url),
+      thumbnail_url: safeMediaUrl(item.thumbnail_url),
+      permalink: item.permalink,
+      like_count: item.like_count,
+      comments_count: item.comments_count
     })) : [];
 
     res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
