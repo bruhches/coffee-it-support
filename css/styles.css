@@ -353,18 +353,14 @@ ul { list-style:none; }
   font-weight: 700;
   color: var(--brand-blue);
 }
-.price .old {
-  font-size:.8rem; font-weight:400; color:#bbb;
-  text-decoration:line-through; margin-left:.4rem;
-}
-.add-cart {
+.request-service {
   background:var(--accent); color:#fff; border:none;
   width:38px; height:38px; border-radius:50%;
   cursor:pointer; display:flex; align-items:center; justify-content:center;
   transition:background .3s,transform .3s;
 }
-.add-cart:hover { background:var(--accent-dark); transform:scale(1.1); }
-.add-cart svg { width:18px; height:18px; fill:#fff; }
+.request-service:hover { background:var(--accent-dark); transform:scale(1.1); }
+.request-service svg { width:18px; height:18px; fill:#fff; }
 
 /* ===== INSTAGRAM ===== */
 .instagram-section {
@@ -891,3 +887,6 @@ button:focus-visible {
 }
 
 .modal-desc { font-size:.9rem; color:var(--text-light); margin-bottom:1rem; }
+
+[data-whatsapp-icon] svg { width:28px; height:28px; fill:currentColor; display:block; }
+#modalWhatsapp [data-whatsapp-icon] svg { width:18px; height:18px; }
