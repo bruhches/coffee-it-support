@@ -826,3 +826,66 @@ button:focus-visible {
 .skip-link:focus {
   transform: translateY(0);
 }
+/* ===== PLANOS MENSAIS ===== */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 1.4rem;
+}
+.plan-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-top: 4px solid var(--brand-purple);
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+}
+.plan-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+.plan-price {
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--accent-dark);
+}
+.plan-price span { font-size: .9rem; font-weight: 500; color: var(--text-light); }
+[data-theme="dark"] .plan-price { color: #d9b8ff; }
+.plan-features { display: flex; flex-direction: column; gap: .45rem; flex: 1; }
+.plan-features li {
+  font-size: .9rem;
+  color: var(--text-light);
+  padding-left: 1.15rem;
+  position: relative;
+}
+.plan-features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: var(--brand-purple);
+}
+[data-theme="dark"] .plan-features li::before { color: #d9b8ff; }
+.plan-cta {
+  align-self: flex-start;
+  padding: .6rem 1.2rem;
+  font-size: .85rem;
+}
+.plans-note {
+  margin-top: 1.8rem;
+  text-align: center;
+  color: var(--text-light);
+  font-size: .95rem;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.plans-note a { color: var(--accent-dark); font-weight: 600; }
+.plans-note a:hover { text-decoration: underline; }
+[data-theme="dark"] .plans-note a { color: #d9b8ff; }
+
+@media (max-width: 768px) {
+  .plans-section { padding: 3rem 1.25rem; }
+  .plans-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .plan-cta { align-self: stretch; justify-content: center; }
+}
