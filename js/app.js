@@ -365,7 +365,12 @@ async function fetchInstagram() {
     const posts = data.data
       .map((p) => ({
         permalink: safeHttpsUrl(p.permalink, ['instagram.com']),
-        mediaUrl: safeHttpsUrl(p.media_url, ['cdninstagram.com', 'fbcdn.net']),
+        // Reel (VIDEO): media_url é o vídeo, a imagem do card é o thumbnail.
+        // Foto e carrossel usam media_url direto.
+        mediaUrl: safeHttpsUrl(
+          p.media_type === 'VIDEO' ? p.thumbnail_url : p.media_url,
+          ['cdninstagram.com', 'fbcdn.net']
+        ),
         likes: safeCount(p.like_count),
         comments: safeCount(p.comments_count)
       }))
