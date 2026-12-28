@@ -889,3 +889,5 @@ button:focus-visible {
   .plans-grid { grid-template-columns: 1fr; gap: 1rem; }
   .plan-cta { align-self: stretch; justify-content: center; }
 }
+
+.modal-desc { font-size:.9rem; color:var(--text-light); margin-bottom:1rem; }
