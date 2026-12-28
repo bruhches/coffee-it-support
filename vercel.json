@@ -25,6 +25,27 @@
           "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
         }
       ]
+    },
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
-  ]
+  ],
+  "images": {
+    "sizes": [
+      320,
+      640,
+      800,
+      960,
+      1200
+    ],
+    "formats": [
+      "image/webp"
+    ]
+  }
 }

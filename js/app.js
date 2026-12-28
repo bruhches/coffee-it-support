@@ -48,7 +48,7 @@ function renderProducts() {
       data-service-index="${i}"
     >
       <div class="product-img">
-        <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" loading="lazy">
+        <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" width="800" height="800" loading="lazy" decoding="async">
         ${p.badge ? `<span class="product-badge">${escapeHtml(p.badge)}</span>` : ''}
       </div>
       <div class="product-body">
@@ -394,7 +394,10 @@ async function fetchInstagram() {
         <img
           src="${escapeHtml(p.mediaUrl)}"
           alt="Publicação da Coffee IT Support no Instagram"
+          width="640"
+          height="640"
           loading="lazy"
+          decoding="async"
         >
 
         <div class="ig-overlay">

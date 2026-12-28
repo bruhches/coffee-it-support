@@ -23,7 +23,7 @@ const CONFIG = {
       pricePrefix: 'A partir de',
       oldPrice: null,
       badge: 'Mais valor da peça',
-      img: 'img/trade.webp'
+      img: '/_vercel/image?url=%2Fimg%2Ftrade.webp&w=800&q=80'
     },
     {
       name: 'Montagem de PC',
@@ -32,7 +32,7 @@ const CONFIG = {
       pricePrefix: 'A partir de',
       oldPrice: null,
       badge: 'Valor apenas da mão de obra',
-      img: 'img/montagem.webp'
+      img: '/_vercel/image?url=%2Fimg%2Fmontagem.webp&w=800&q=80'
     },
     {
       name: 'Formatação e Backup',
@@ -41,7 +41,7 @@ const CONFIG = {
       pricePrefix: 'A partir de',
       oldPrice: null,
       badge: 'Com backup simples',
-      img: 'img/format.webp'
+      img: '/_vercel/image?url=%2Fimg%2Fformat.webp&w=800&q=80'
     },
     {
       name: 'Configuração de Impressora',
@@ -50,7 +50,7 @@ const CONFIG = {
       pricePrefix: 'A partir de',
       oldPrice: null,
       badge: '',
-      img: 'img/impressora.webp'
+      img: '/_vercel/image?url=%2Fimg%2Fimpressora.webp&w=800&q=80'
     },
     {
       name: 'Planejamento de Casa Inteligente',
@@ -59,7 +59,7 @@ const CONFIG = {
       pricePrefix: 'A partir de',
       oldPrice: null,
       badge: 'Solicite já seu orçamento',
-      img: 'img/casa_int.webp'
+      img: '/_vercel/image?url=%2Fimg%2Fcasa_int.webp&w=800&q=80'
     },
     {
       name: 'Instalação e configuração de Roteadores',
@@ -68,7 +68,7 @@ const CONFIG = {
       pricePrefix: 'A partir de',
       oldPrice: null,
       badge: 'Por aparelho',
-      img: 'img/roteador.webp'
+      img: '/_vercel/image?url=%2Fimg%2Froteador.webp&w=800&q=80'
     },
     {
       name: 'Consultoria para Empresas',
@@ -77,7 +77,7 @@ const CONFIG = {
       pricePrefix: 'A partir de',
       oldPrice: null,
       badge: 'Solicite já seu orçamento',
-      img: 'img/consult.webp'
+      img: '/_vercel/image?url=%2Fimg%2Fconsult.webp&w=800&q=80'
     },
     {
       name: 'CFTV PF ou PJ',
@@ -86,7 +86,7 @@ const CONFIG = {
       pricePrefix: 'A partir de',
       oldPrice: null,
       badge: 'Por equipamento instalado',
-      img: 'img/cftv.webp'
+      img: '/_vercel/image?url=%2Fimg%2Fcftv.webp&w=800&q=80'
     }
   ],
 
