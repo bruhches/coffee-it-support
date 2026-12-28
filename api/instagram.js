@@ -21,12 +21,22 @@ export default async function handler(req, res) {
   });
 
   try {
-    const response = await fetch(`https://graph.instagram.com/me/media?${params.toString()}`);
+    const response = await fetch(`https://graph.instagram.com/me/media?${params.toString()}`, {
+      signal: AbortSignal.timeout(8000),
+    });
     const body = await response.json();
 
     if (!response.ok) {
-      console.error('Instagram API error:', body?.error?.message || response.statusText);
-      return res.status(response.status).json({ error: 'Unable to load Instagram feed.' });
+      // Loga só código/tipo do erro (nunca o token) para diagnosticar
+      // token expirado/inválido sem expor segredo ao visitante.
+      console.error(
+        'Instagram API error:',
+        response.status,
+        body?.error?.code,
+        body?.error?.type,
+        body?.error?.message || response.statusText
+      );
+      return res.status(502).json({ error: 'Unable to load Instagram feed.' });
     }
 
     // Só devolve ao navegador os campos necessários. O token nunca é retornado.
