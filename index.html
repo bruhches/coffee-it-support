@@ -91,7 +91,6 @@
       class="menu-toggle"
       id="mobileMenuButton"
       type="button"
-      onclick="openMobileMenu()"
       aria-label="Abrir menu de navegação"
       aria-controls="mobileMenu"
       aria-expanded="false"
@@ -110,15 +109,14 @@
   <button
     class="close-btn"
     type="button"
-    onclick="closeMobileMenu()"
     aria-label="Fechar menu de navegação"
   >
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
   </button>
-  <a href="#produtos" onclick="closeMobileMenu()">Serviços</a>
-  <a href="#planos" onclick="closeMobileMenu()">Planos mensais</a>
-  <a href="#instagram" onclick="closeMobileMenu()">Instagram</a>
-  <a href="#contato" onclick="closeMobileMenu()">Contato</a>
+  <a href="#produtos" data-close-mobile-menu>Serviços</a>
+  <a href="#planos" data-close-mobile-menu>Planos mensais</a>
+  <a href="#instagram" data-close-mobile-menu>Instagram</a>
+  <a href="#contato" data-close-mobile-menu>Contato</a>
 </div>
 
 <main id="main-content" tabindex="-1">
@@ -301,7 +299,7 @@
     <button
       class="modal-close"
       type="button"
-      onclick="closeModal()"
+      id="modalClose"
       aria-label="Fechar detalhes do serviço"
     >
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -312,7 +310,7 @@
     </div>
     <h3 id="modalTitle"></h3>
     <div class="price" id="modalPrice"></div>
-    <p style="font-size:.9rem;color:var(--text-light);margin-bottom:1rem;" id="modalDesc"></p>
+    <p class="modal-desc" id="modalDesc"></p>
     <a
   id="modalWhatsapp"
   href="#"
